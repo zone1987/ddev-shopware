@@ -59,19 +59,15 @@ health_checks() {
   run ddev exec 'command -v deployer'
   assert_success
 
-  # The commands are registered and documented.
-  run ddev build --help
-  assert_success
-  run ddev watch --help
-  assert_success
-  run ddev admin-build --help
-  assert_success
-  run ddev admin-watch --help
-  assert_success
-  run ddev storefront-build --help
-  assert_success
-  run ddev storefront-watch --help
-  assert_success
+  # The commands are registered and carry their usage annotations.
+  # Note: `ddev <command> --help` would NOT work -- DDEV passes the flag
+  # through to the script, which rejects it as an unknown scope.
+  for cmd in build watch admin-build admin-watch storefront-build storefront-watch; do
+    run ddev help "${cmd}"
+    assert_success
+    assert_output --partial "Shopware"
+    assert_output --partial "[static|plugin] [plugins...]"
+  done
 
   # The internal helper stays out of the command list.
   run ddev help
