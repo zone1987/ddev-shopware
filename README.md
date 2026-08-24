@@ -59,7 +59,7 @@ the current line.
 Pin an exact release so a later change cannot surprise you:
 
 ```bash
-ddev add-on get zone1987/ddev-shopware --version v6.7.0
+ddev add-on get zone1987/ddev-shopware --version v6.7.1
 ```
 
 Or follow a line's branch to always get its newest state:
